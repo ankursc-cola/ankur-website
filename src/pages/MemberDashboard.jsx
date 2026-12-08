@@ -10,6 +10,46 @@ import zelleQR from "../assets/zelle-qr.png";
 
 import { Helmet } from 'react-helmet-async';
 
+const BUSINESS_TIERS = [
+  { id: "platinum", name: "Platinum", price: "$1,500" },
+  { id: "gold", name: "Gold", price: "$1,000" },
+  { id: "silver", name: "Silver", price: "$750" },
+];
+
+// One row per benefit; values are in BUSINESS_TIERS order (Platinum, Gold, Silver).
+// true = included, false = not included, string = included with this detail.
+const BUSINESS_BENEFITS = [
+  {
+    benefit: "Your logo on the Ankur website",
+    values: ["All year round", "All year round", "Up to 2 months after your event"],
+  },
+  {
+    benefit: "Special mention during events",
+    values: ["All Ankur events", "All Ankur events", "Your sponsored event"],
+  },
+  {
+    benefit: "Word-of-mouth promotion through our members",
+    values: [true, true, false],
+  },
+  {
+    benefit: "Preferred vendor at Ankur events",
+    values: ["All Ankur events", "2 Ankur events", false],
+  },
+];
+
+// Decorative corner flourish for Business Sponsor cards (rotated per corner via CSS).
+function BizCorner({ pos }) {
+  return (
+    <svg className={`biz-corner biz-corner-${pos}`} viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M3 37V15Q3 3 15 3h22" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M9 30V17q0-8 8-8h13" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.6" />
+      <circle cx="15" cy="15" r="2.2" fill="currentColor" />
+      <circle cx="37" cy="3" r="1.4" fill="currentColor" />
+      <circle cx="3" cy="37" r="1.4" fill="currentColor" />
+    </svg>
+  );
+}
+
 // ---------------------------------------------------------------------------
 // TODO (auth): This page is intentionally open for now. When real member
 // login exists, gate it — e.g. wrap the returned JSX in <RequireAuth> or
@@ -19,7 +59,7 @@ import { Helmet } from 'react-helmet-async';
 
 const MEMBERSHIP_TIERS = [
   {
-    id: "annual",
+    id: "annual-family",
     title: "Annual Membership",
     price: "$400",
     period: "/ year",
@@ -28,7 +68,7 @@ const MEMBERSHIP_TIERS = [
     recommended: true,
   },
   {
-    id: "annual",
+    id: "annual-individual",
     title: "Annual Membership",
     price: "$200",
     period: "/ year",
@@ -37,7 +77,7 @@ const MEMBERSHIP_TIERS = [
     recommended: true,
   },
    {
-    id: "annual",
+    id: "student-family",
     title: "Student Family Annual Membership",
     price: "$300",
     period: "/ year",
@@ -46,7 +86,7 @@ const MEMBERSHIP_TIERS = [
     recommended: true,
   },
   {
-    id: "annual",
+    id: "student-individual",
     title: "Student Annual Membership",
     price: "$150",
     period: "/ year",
@@ -146,7 +186,7 @@ export default function MemberDashboard() {
         <p>Event flyers, membership dues, and ways to support Ankur.</p>
       </header>
 
-      <section className="section">
+      <section className="section dark-text">
         <span className="kicker">For Members</span>
         <h2 className="dark-text">Events Included in Membership</h2>
         <p style={{ opacity: 0.85, marginBottom: "1.5rem" }}>
@@ -183,7 +223,7 @@ export default function MemberDashboard() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section dark-text">
         <span className="kicker">Every Year</span>
         <h2 className="dark-text">Membership Dues</h2>
         <p style={{ opacity: 0.85, marginBottom: "1.5rem" }}>
@@ -213,7 +253,7 @@ export default function MemberDashboard() {
       </section>
 
       
-      <section className="section">
+      <section className="section dark-text">
         <span className="kicker">Full Rate Card</span>
         <h2 className="dark-text">Membership, Donation &amp; Entry Fees  2026 - 2027</h2>
         <p style={{ opacity: 0.85, marginBottom: "1.5rem", maxWidth: 720 }}>
@@ -317,7 +357,7 @@ export default function MemberDashboard() {
 
 
 
-      <section className="section">
+      <section className="section dark-text">
         <span className="kicker">Become a Member Sponsor</span>
         <h2 className="dark-text">Sponsorship Levels</h2>
         <p style={{ opacity: 0.85, marginBottom: "1.5rem", maxWidth: 720 }}>
@@ -356,7 +396,91 @@ export default function MemberDashboard() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section dark-text">
+        <span className="kicker">Become a Business Sponsor</span>
+        <h2 className="dark-text">Business Sponsorship Levels</h2>
+        <div className="biz-rule" aria-hidden="true">
+          <span className="biz-rule-line" />
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" />
+          </svg>
+          <span className="biz-rule-line" />
+        </div>
+        <p style={{ opacity: 0.85, marginBottom: "1.5rem", maxWidth: 720 }}>
+          Partner with Ankur and showcase your business to our community.
+          Choose a tier below, then pay using the Zelle details below.
+        </p>
+
+        <div className="sponsor-cards">
+          {BUSINESS_TIERS.map((tier) => (
+            <div key={tier.id} className={`sponsor-card biz-card tier-${tier.id}`}>
+              {["tl", "tr", "bl", "br"].map((pos) => (
+                <BizCorner key={pos} pos={pos} />
+              ))}
+              <div className="sponsor-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+                  <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z" />
+                </svg>
+              </div>
+              <h3>{tier.name}</h3>
+              <div className="biz-divider" aria-hidden="true">
+                <span />◆<span />
+              </div>
+              <p className="sponsor-price">{tier.price}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="biz-benefits">
+          {["tl", "tr", "bl", "br"].map((pos) => (
+            <BizCorner key={pos} pos={pos} />
+          ))}
+          <h3 className="biz-benefits-title">Why Sponsor Ankur?</h3>
+          <div className="biz-divider" aria-hidden="true">
+            <span />◆<span />
+          </div>
+          <p className="biz-benefits-intro">
+            Put your business in front of a close-knit community of Bengali
+            families across the Midlands. Here's what each level includes:
+          </p>
+
+          <div className="biz-benefits-scroll">
+            <table className="biz-benefits-table">
+              <thead>
+                <tr>
+                  <th scope="col">Benefit</th>
+                  {BUSINESS_TIERS.map((t) => (
+                    <th scope="col" key={t.id} className={`biz-th tier-${t.id}`}>
+                      {t.name}
+                      <span className="biz-th-price">{t.price}</span>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {BUSINESS_BENEFITS.map((row) => (
+                  <tr key={row.benefit}>
+                    <th scope="row">{row.benefit}</th>
+                    {row.values.map((v, i) => (
+                      <td key={BUSINESS_TIERS[i].id}>
+                        {v === true ? (
+                          <span className="biz-check" aria-label="Included">✓</span>
+                        ) : v === false ? (
+                          <span className="biz-cross" aria-label="Not included">✕</span>
+                        ) : (
+                          v
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section className="section dark-text">
         <span className="kicker">Give Back</span>
         <h2 className="dark-text">Support Ankur</h2>
         <p style={{ opacity: 0.85, marginBottom: "1.5rem" }}>

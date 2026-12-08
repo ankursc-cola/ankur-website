@@ -1273,6 +1273,211 @@ button{font-family:inherit;}
 .sponsor-card.tier-silver .sponsor-price {
   color: var(--mahogany);
 }
+
+/* ==========================================================================
+   Business Sponsor ornamentation (MemberDashboard) — adds an inner frame,
+   corner flourishes, and a diamond divider on top of the tier styles above.
+   ========================================================================== */
+.biz-card {
+  --biz-accent: var(--crimson);
+  padding: 2.75rem 2rem 2.5rem;
+}
+.biz-card.tier-platinum { --biz-accent: var(--mahogany); }
+.biz-card.tier-gold     { --biz-accent: #b7791f; }
+.biz-card.tier-silver   { --biz-accent: var(--vermillion); }
+
+/* Thin inset frame */
+.biz-card::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--biz-accent);
+  border-radius: 12px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.biz-corner {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  color: var(--biz-accent);
+  opacity: 0.85;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.biz-corner-tl { top: 8px;    left: 8px; }
+.biz-corner-tr { top: 8px;    right: 8px;  transform: scaleX(-1); }
+.biz-corner-bl { bottom: 8px; left: 8px;   transform: scaleY(-1); }
+.biz-corner-br { bottom: 8px; right: 8px;  transform: scale(-1, -1); }
+
+.biz-card:hover .biz-corner { opacity: 1; }
+
+.sponsor-card.biz-card .sponsor-icon {
+  box-shadow: 0 0 0 4px var(--cream), 0 0 0 5px var(--biz-accent);
+}
+
+.biz-card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.biz-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0 auto 0.75rem;
+  color: var(--biz-accent);
+  font-size: 0.7rem;
+  line-height: 1;
+}
+.biz-divider span {
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* "Why Sponsor Ankur?" benefits table */
+.biz-benefits {
+  --biz-accent: var(--crimson);
+  position: relative;
+  max-width: 900px;
+  margin-top: 2.5rem;
+  padding: 2.75rem 2.25rem 2.25rem;
+  background: var(--cream);
+  border: 1px solid rgba(51, 25, 15, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 4px 14px rgba(51, 25, 15, 0.08);
+  text-align: center;
+}
+.biz-benefits::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--biz-accent);
+  border-radius: 12px;
+  opacity: 0.25;
+  pointer-events: none;
+}
+.biz-benefits-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--crimson);
+  margin: 0 0 0.5rem;
+}
+.biz-benefits-intro {
+  max-width: 560px;
+  margin: 0 auto 1.75rem;
+  opacity: 0.85;
+}
+.biz-benefits-scroll {
+  overflow-x: auto;
+  position: relative;
+  z-index: 1;
+}
+.biz-benefits-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.95rem;
+}
+.biz-benefits-table th,
+.biz-benefits-table td {
+  padding: 0.9rem 0.75rem;
+  border-bottom: 1px dashed rgba(51, 25, 15, 0.15);
+  vertical-align: middle;
+}
+.biz-benefits-table tbody tr:last-child th,
+.biz-benefits-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.biz-benefits-table thead th {
+  font-family: "Spectral", serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  border-bottom: 2px solid var(--amber);
+}
+.biz-benefits-table thead th:first-child,
+.biz-benefits-table tbody th {
+  text-align: left;
+}
+.biz-benefits-table tbody th {
+  font-weight: 600;
+  color: var(--mahogany);
+}
+.biz-benefits-table td {
+  text-align: center;
+  color: var(--ink-light);
+}
+.biz-th {
+  width: 20%;
+  font-size: 1rem !important;
+}
+.biz-th.tier-platinum { color: var(--mahogany) !important; }
+.biz-th.tier-gold     { color: #b7791f !important; }
+.biz-th.tier-silver   { color: var(--vermillion) !important; }
+.biz-th-price {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.75;
+}
+/* Platinum column highlight */
+.biz-benefits-table th.tier-platinum,
+.biz-benefits-table td:nth-child(2) {
+  background: rgba(252, 211, 77, 0.12);
+}
+.biz-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(252, 211, 77, 0.35);
+  color: var(--crimson);
+  font-weight: 700;
+}
+.biz-cross {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(51, 25, 15, 0.06);
+  color: rgba(51, 25, 15, 0.45);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .biz-benefits {
+    padding: 2.5rem 1rem 1.5rem;
+  }
+}
+
+/* Section heading rule */
+.biz-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 220px;
+  margin: -0.25rem 0 1.25rem;
+  color: var(--amber);
+}
+.biz-rule-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--amber), transparent);
+}
  
 @media (prefers-reduced-motion: reduce) {
   .sponsor-card,
