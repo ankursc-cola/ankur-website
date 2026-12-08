@@ -444,6 +444,7 @@ export default function MemberDashboard() {
             families across the Midlands. Here's what each level includes:
           </p>
 
+          <p className="biz-swipe-hint" aria-hidden="true">Swipe to compare levels →</p>
           <div className="biz-benefits-scroll">
             <table className="biz-benefits-table">
               <thead>
