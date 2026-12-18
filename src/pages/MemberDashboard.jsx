@@ -181,7 +181,7 @@ export default function MemberDashboard() {
         <GlowLayer />
         <RisingEmbers count={35} />
         <span className="kicker">Members Only</span>
-        <h1>Member Dashboard</h1>
+        <h1>Member & Sponsor Dashboard</h1>
          <h1 className="headline font-bangla">সদস্য তথ্যফলক</h1>
         <p>Event flyers, membership dues, and ways to support Ankur.</p>
       </header>
@@ -478,6 +478,30 @@ export default function MemberDashboard() {
               </tbody>
             </table>
           </div>
+        </div>
+
+        <div className="biz-brochure">
+          <p>
+            Looking for other levels of sponsorship? Download our sponsorship
+            brochure for all levels, benefits and payment details.
+          </p>
+          <a
+            className="btn btn-primary"
+            href="/Ankur-Business-Sponsorship-Brochure.pdf"
+            target="_blank"
+            rel="noopener"
+            onClick={() => {
+              // The link itself opens the PDF in a new tab; this also saves a copy.
+              const a = document.createElement("a");
+              a.href = "/Ankur-Business-Sponsorship-Brochure.pdf";
+              a.download = "Ankur-Business-Sponsorship-Brochure.pdf";
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+            }}
+          >
+            Download Sponsorship Brochure (PDF)
+          </a>
         </div>
       </section>
 

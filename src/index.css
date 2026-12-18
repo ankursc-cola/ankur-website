@@ -1527,3 +1527,25 @@ button{font-family:inherit;}
   }
 }
  
+/* Sponsorship brochure download (MemberDashboard, end of Business Sponsor) */
+.biz-brochure {
+  margin-top: 2rem;
+  text-align: center;
+}
+.biz-brochure p {
+  opacity: 0.85;
+  max-width: 620px;
+  margin: 0 auto 1rem;
+}
+.biz-brochure .btn {
+  display: inline-block;
+  text-decoration: none;
+}
+.biz-brochure .btn.btn-primary {
+  background: var(--crimson);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(122, 27, 31, 0.3);
+}
+.biz-brochure .btn.btn-primary:hover {
+  background: var(--mahogany);
+}
