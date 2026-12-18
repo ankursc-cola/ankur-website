@@ -1378,7 +1378,7 @@ button{font-family:inherit;}
 }
 .biz-benefits-table {
   width: 100%;
-  min-width: 560px;
+  min-width: 660px;
   border-collapse: separate;
   border-spacing: 0;
   font-size: 0.95rem;
@@ -1414,9 +1414,10 @@ button{font-family:inherit;}
   color: var(--ink-light);
 }
 .biz-th {
-  width: 20%;
+  width: 16%;
   font-size: 1rem !important;
 }
+.biz-th.tier-iridium  { color: var(--crimson) !important; }
 .biz-th.tier-platinum { color: var(--mahogany) !important; }
 .biz-th.tier-gold     { color: #b7791f !important; }
 .biz-th.tier-silver   { color: var(--vermillion) !important; }
@@ -1429,8 +1430,9 @@ button{font-family:inherit;}
   text-transform: none;
   opacity: 0.75;
 }
-/* Platinum column highlight */
-.biz-benefits-table th.tier-platinum,
+
+/* Iridium (top level) column highlight */
+.biz-benefits-table th.tier-iridium,
 .biz-benefits-table td:nth-child(2) {
   background: rgba(252, 211, 77, 0.12);
 }
@@ -1477,8 +1479,8 @@ button{font-family:inherit;}
   }
   .biz-benefits-table {
     table-layout: fixed;
-    width: 410px;
-    min-width: 410px;
+    width: 510px;
+    min-width: 510px;
     font-size: 0.82rem;
   }
   .biz-benefits-table th,
@@ -1549,3 +1551,57 @@ button{font-family:inherit;}
 .biz-brochure .btn.btn-primary:hover {
   background: var(--mahogany);
 }
+
+/* Business tier grid: 4 across on desktop, 2x2 on tablets, 1 on phones */
+.sponsor-cards.biz-tier-grid {
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1100px;
+  gap: 1.25rem;
+}
+.biz-tier-grid .biz-card {
+  padding: 2.75rem 1.25rem 2.5rem;
+}
+@media (max-width: 1000px) {
+  .sponsor-cards.biz-tier-grid { grid-template-columns: repeat(2, 1fr); max-width: 640px; }
+}
+@media (max-width: 560px) {
+  .sponsor-cards.biz-tier-grid { grid-template-columns: 1fr; }
+}
+
+/* Iridium — top level: dark mahogany card with gold lettering (matches brochure) */
+.sponsor-card.tier-iridium {
+  background: linear-gradient(160deg, #4a2416, var(--mahogany) 70%);
+  border: 1px solid rgba(252, 211, 77, 0.45);
+  box-shadow: 0 8px 22px rgba(51, 25, 15, 0.3);
+}
+.sponsor-card.tier-iridium::before {
+  background: linear-gradient(90deg, var(--gold-glow), var(--amber), var(--gold-glow));
+}
+.biz-card.tier-iridium { --biz-accent: var(--gold-glow); }
+.sponsor-card.tier-iridium .sponsor-icon {
+  background: rgba(252, 211, 77, 0.15);
+  color: var(--gold-glow);
+}
+.sponsor-card.biz-card.tier-iridium .sponsor-icon {
+  box-shadow: 0 0 0 4px var(--mahogany), 0 0 0 5px var(--gold-glow);
+}
+.sponsor-card.tier-iridium h3 {
+  color: #fff3d6;
+}
+.sponsor-card.tier-iridium .sponsor-price {
+  color: var(--gold-glow);
+}
+.biz-badge {
+  position: absolute;
+  top: 1.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-glow);
+  white-space: nowrap;
+}
+/* Match the benefits box to the 4-across tier row */
+.biz-benefits { max-width: 1100px; }

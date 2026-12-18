@@ -11,29 +11,38 @@ import zelleQR from "../assets/zelle-qr.png";
 import { Helmet } from 'react-helmet-async';
 
 const BUSINESS_TIERS = [
+  { id: "iridium", name: "Iridium", price: "$2,000", badge: "Top Level" },
   { id: "platinum", name: "Platinum", price: "$1,500" },
   { id: "gold", name: "Gold", price: "$1,000" },
   { id: "silver", name: "Silver", price: "$750" },
 ];
 
-// One row per benefit; values are in BUSINESS_TIERS order (Platinum, Gold, Silver).
+// One row per benefit; values are in BUSINESS_TIERS order (Iridium, Platinum, Gold, Silver).
 // true = included, false = not included, string = included with this detail.
 const BUSINESS_BENEFITS = [
   {
+    benefit: "Set up your own booth at the event",
+    values: [true, false, false, false],
+  },
+  {
+    benefit: "Two representatives attend free",
+    values: [true, false, false, false],
+  },
+  {
     benefit: "Your logo on the Ankur website",
-    values: ["All year round", "All year round", "Up to 2 months after your event"],
+    values: ["All year round", "All year round", "All year round", "Up to 2 months after your event"],
   },
   {
     benefit: "Special mention during events",
-    values: ["All Ankur events", "All Ankur events", "Your sponsored event"],
+    values: ["All Ankur events", "All Ankur events", "All Ankur events", "Your sponsored event"],
   },
   {
     benefit: "Word-of-mouth promotion through our members",
-    values: [true, true, false],
+    values: [true, true, true, false],
   },
   {
     benefit: "Preferred vendor at Ankur events",
-    values: ["All Ankur events", "2 Ankur events", false],
+    values: ["All Ankur events", "All Ankur events", "2 Ankur events", false],
   },
 ];
 
@@ -411,12 +420,13 @@ export default function MemberDashboard() {
           Choose a tier below, then pay using the Zelle details below.
         </p>
 
-        <div className="sponsor-cards">
+        <div className="sponsor-cards biz-tier-grid">
           {BUSINESS_TIERS.map((tier) => (
             <div key={tier.id} className={`sponsor-card biz-card tier-${tier.id}`}>
               {["tl", "tr", "bl", "br"].map((pos) => (
                 <BizCorner key={pos} pos={pos} />
               ))}
+              {tier.badge && <span className="biz-badge">{tier.badge}</span>}
               <div className="sponsor-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
                   <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z" />
